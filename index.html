@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Xerox Center | Professional Printing Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* CSS Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color:purple;
+      color: #334155;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Elegant Color Palette */
+    :root {
+      --primary: #1e40af;
+      --secondary: #0ea5e9;
+      --accent: #ef4444;
+      --light-blue: #dbeafe;
+      --light-gray: #f1f5f9;
+      --white: #ffffff;
+      --text: #334155;
+      --text-light: #64748b;
+      --shadow: rgba(30, 64, 175, 0.08);
+    }
+
+    /* Header/Navbar */
+    header {
+      background: rgba(255, 255, 255, 0.60);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 15px var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo::before {
+      content: "🖨️";
+      font-size: 2.2rem;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      position: relative;
+      transition: all 0.3s ease;
+      border-radius: 5px;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      background: rgba(30, 64, 175, 0.05);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      left: 50%;
+      bottom: 0;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover::after {
+      width: 80%;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      color: var(--text);
+      text-align: center;
+      padding: 8rem 2rem;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), 
+                  url('https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      max-width: 800px;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+      color: var(--text-light);
+      background: rgba(255, 255, 255, 0.5);
+      padding: 1.2rem 2rem;
+      border-radius: 12px;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero button {
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 1.2rem 2.5rem;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(30, 64, 175, 0.2);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(30, 64, 175, 0.3);
+    }
+
+    /* Services Section */
+    .services {
+      padding: 6rem 2rem;
+      background: var(--white);
+      position: relative;
+    }
+
+    .services h2 {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 4rem;
+      color: var(--text);
+      position: relative;
+    }
+
+    .services h2::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .service-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 30px rgba(30, 64, 175, 0.08);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(45deg, var(--light-gray), #e2e8f0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .card:hover .card-image img {
+      transform: scale(1.05);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(30, 64, 175, 0.12);
+      border-color: var(--light-blue);
+    }
+
+    .card i {
+      font-size: 3rem;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .card p {
+      color: var(--text-light);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Gallery Section - FIXED */
+    .gallery {
+      padding: 6rem 2rem;
+      background: var(--light-gray);
+    }
+
+    .gallery h2 {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 4rem;
+      color: var(--text);
+      position: relative;
+    }
+
+    .gallery h2::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .gallery-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .gallery-item {
+      height: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      background: linear-gradient(45deg, var(--light-gray), #e2e8f0);
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(30, 64, 175, 0.15);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(30, 64, 175, 0.8));
+      padding: 1.5rem;
+      color: white;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+
+    /* Alternative Gallery Images Styling */
+    .gallery-placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .gallery-placeholder i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Pricing Section */
+    .pricing {
+      padding: 6rem 2rem;
+      background: var(--white);
+      position: relative;
+    }
+
+    .pricing h2 {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 4rem;
+      color: var(--text);
+      position: relative;
+    }
+
+    .pricing h2::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #f97316);
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .pricing-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 3rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 30px rgba(30, 64, 175, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    table:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(30, 64, 175, 0.12);
+    }
+
+    th {
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 1.5rem;
+      text-align: left;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    tr {
+      background: var(--white);
+      transition: all 0.3s ease;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tr:hover {
+      background: var(--light-blue);
+    }
+
+    td {
+      padding: 1.3rem 1.5rem;
+    }
+
+    td:first-child {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    td:last-child {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, #d3d9dd 0%, #e0f2fe 100%);
+      color: var(--text);
+      text-align: center;
+      position: relative;
+    }
+
+    .contact h2 {
+      font-size: 2.8rem;
+      margin-bottom: 4rem;
+      position: relative;
+      color: var(--text);
+    }
+
+    .contact h2::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-info {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 3rem;
+      text-align: left;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .contact-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .contact-item i {
+      font-size: 2rem;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      min-width: 40px;
+    }
+
+    .contact-details h4 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-details p {
+      color: var(--text-light);
+    }
+
+    .map-container {
+      background: var(--white);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      height: 400px;
+      margin-top: 450px;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--light-gray), #e2e8f0);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--text-light);
+    }
+
+    .map-placeholder i {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+      opacity: 0.5;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      padding: 3rem 2rem;
+      font-size: 1rem;
+    }
+
+    footer p {
+      margin: 0.5rem 0;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    footer p:first-child {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* WhatsApp Float Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(45deg, #25D366, #128C7E);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+      z-index: 100;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    }
+
+    /* Business Hours */
+    .hours-container {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .hours-container h4 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .hour-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .hour-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      
+      nav {
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+        padding: 1rem;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .hero button {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .services h2, .pricing h2, .contact h2, .gallery h2 {
+        font-size: 2.2rem;
+      }
+      
+      .service-box {
+        grid-template-columns: 1fr;
+      }
+      
+      .gallery-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .pricing-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .services h2, .pricing h2, .contact h2, .gallery h2 {
+        font-size: 1.8rem;
+      }
+      
+      table {
+        font-size: 0.9rem;
+      }
+      
+      th, td {
+        padding: 1rem;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card, .gallery-item, .contact-item, table {
+      animation: fadeInUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    /* Fix for gallery images */
+    .gallery-item img {
+      min-width: 100%;
+      min-height: 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo">Smart Xerox Center</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>Professional Xerox & Printing Services</h1>
+    <p>High-quality printing, photocopying, scanning, binding, and digital services for all your needs</p>
+    <div class="hero-buttons">
+      <button onclick="scrollToServices()">
+        <i class="fa fa-list"></i> Our Services
+      </button>
+      <button onclick="scrollToContact()" style="background: linear-gradient(45deg, #10b981, #059669);">
+        <i class="fa fa-phone"></i> Contact Now
+      </button>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <h2>Our Services</h2>
+    <div class="service-box">
+      <div class="card">
+        <div class="card-image">
+         <img src="images/photo.jpg" >
+         </div>
+      <h3>Xerox & Photocopy</h3>
+        <p>High-quality photocopying from A4 to A0 sizes, color and black & white, single and double-sided</p>
+      </div>
+      
+      <div class="card">
+        <div class="card-image">
+          <img src="images/printing.jpg" >
+        </div>
+       
+        <h3>Printing Services</h3>
+        <p>Professional color & B/W printing, photo printing, banner printing, and document printing</p>
+      </div>
+      
+      <div class="card">
+        <div class="card-image">
+         <img src="images/docuement.jpg" >
+        </div>
+        <i class="fa fa-scan"></i>
+        <h3>Document Scanning</h3>
+        <p>High-resolution scanning, document digitization, OCR services, and PDF conversion</p>
+      </div>
+      
+      <div class="card">
+        <div class="card-image">
+        <img src="images/lamination.jpg" >
+        </div>
+        
+        <h3>Lamination Services</h3>
+        <p>Pouch lamination, roll lamination, ID card lamination, and photo lamination services</p>
+      </div>
+      
+      <div class="card">
+        <div class="card-image">
+         <img src="images/book.jpg" >
+        </div>
+       
+        <h3>Book Binding</h3>
+        <p>Spiral binding, hard binding, thesis binding, perfect binding, and wire-o binding</p>
+      </div>
+      
+      <div class="card">
+        <div class="card-image">
+          <img src="images/digitel.jpg" >
+        </div>
+       
+        <h3>Digital Services</h3>
+        <p>PDF editing, conversion, compression, e-stamping, PAN card, Aadhaar printing services</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section - FIXED -->
+  <section class="gallery" id="gallery">
+    <h2>Our Work Gallery</h2>
+    <div class="gallery-container">
+      <div class="gallery-item">
+        <!-- Using Pexels images which are more reliable -->
+        <img src="images/equipment.jpg" 
+             alt="Printing Machine"
+             onerror="this.onerror=null; this.src='https://via.placeholder.com/600x400/1e40af/ffffff?text=Printing+Equipment';">
+        <div class="gallery-overlay">
+          <h3>Modern Printing Equipment</h3>
+          <p>High-speed color printers and copiers</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+       <img src="images/Binding.jpg" 
+             alt="Binding Work"
+             onerror="this.onerror=null; this.src='https://via.placeholder.com/600x400/0ea5e9/ffffff?text=Binding+Work';">
+        <div class="gallery-overlay">
+          <h3>Professional Binding</h3>
+          <p>Thesis and book binding services</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/centers.jpg" 
+             alt="Xerox Shop"
+             onerror="this.onerror=null; this.src='https://via.placeholder.com/600x400/ef4444/ffffff?text=Our+Xerox+Center';">
+        <div class="gallery-overlay">
+          <h3>Our Xerox Center</h3>
+          <p>Clean and professional workspace</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing" id="pricing">
+    <h2>Transparent Pricing</h2>
+    <div class="pricing-container">
+      <div>
+        <table>
+          <tr><th>Photocopy Services</th><th>Price</th></tr>
+          <tr><td>Xerox (Black & White - A4)</td><td>₹1 / page</td></tr>
+          <tr><td>Xerox (Color - A4)</td><td>₹8 / page</td></tr>
+          <tr><td>Xerox (Black & White - A3)</td><td>₹3 / page</td></tr>
+          <tr><td>Xerox (Color - A3)</td><td>₹15 / page</td></tr>
+          <tr><td>Double Sided Xerox</td><td>+50% extra</td></tr>
+        </table>
+      </div>
+      
+      <div>
+        <table>
+          <tr><th>Printing & Other Services</th><th>Price</th></tr>
+          <tr><td>Print (Black & White)</td><td>₹2 / page</td></tr>
+          <tr><td>Print (Color)</td><td>₹10 / page</td></tr>
+          <tr><td>Document Scanning</td><td>₹5 / page</td></tr>
+          <tr><td>Lamination (A4 Size)</td><td>₹30 / sheet</td></tr>
+          <tr><td>Spiral Binding</td><td>₹50 onwards</td></tr>
+          <tr><td>Hard Cover Binding</td><td>₹150 onwards</td></tr>
+          <tr><td>Photo Printing (4x6)</td><td>₹15 / photo</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-container">
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fa fa-map-marker-alt"></i>
+          <div class="contact-details">
+            <h4>Our Location</h4>
+            <p>📍 Near Bus Stand, Main Road<br>Ariyalur, Tamil Nadu - 621704</p>
+            <small>Landmark: Opposite to Central Bank</small>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <i class="fa fa-phone"></i>
+          <div class="contact-details">
+            <h4>Contact Numbers</h4>
+            <p>📞 98765 43210 (WhatsApp Available)</p>
+            <p>📞 98765 43211 (Landline)</p>
+            <small>Call for bulk orders and special requests</small>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <i class="fa fa-envelope"></i>
+          <div class="contact-details">
+            <h4>Email & Social</h4>
+            <p>✉️ smartxeroxcenter@gmail.com</p>
+            <p>📱 @smartxerox (Instagram)</p>
+            <small>DM us for quick quotes</small>
+          </div>
+        </div>
+        
+        <div class="hours-container">
+          <h4>Business Hours</h4>
+          <div class="hours-grid">
+            <div class="hour-item">
+              <span>Monday - Friday</span>
+              <span>8:00 AM - 9:00 PM</span>
+            </div>
+            <div class="hour-item">
+              <span>Saturday</span>
+              <span>8:00 AM - 9:00 PM</span>
+            </div>
+            <div class="hour-item">
+              <span>Sunday</span>
+              <span>9:00 AM - 8:00 PM</span>
+            </div>
+            <div class="hour-item">
+              <span>Holidays</span>
+              <span>10:00 AM - 6:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="map-container">
+        <div class="map-placeholder">
+          <i class="fa fa-map-marked-alt"></i>
+          <h3>Location Map</h3>
+          <p>Near Bus Stand, Ariyalur</p>
+          <small>Click to view on Google Maps</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <footer>
+    <p>© 2024 Smart Xerox Center | Professional Printing & Digital Services</p>
+    <p>Your trusted partner for all printing and documentation needs in Ariyalur</p>
+    <p style="margin-top: 1rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.7);">
+      <i class="fa fa-print"></i> Quality Printing • 
+      <i class="fa fa-bolt"></i> Fast Service • 
+      <i class="fa fa-rupee-sign"></i> Best Prices
+    </p>
+  </footer>
+
+  <script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        window.scrollTo({
+          top: targetElement.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Function to scroll to services section
+    function scrollToServices() {
+      const servicesSection = document.getElementById('services');
+      window.scrollTo({
+        top: servicesSection.offsetTop - 80,
+        behavior: 'smooth'
+      });
+    }
+
+    // Function to scroll to contact section
+    function scrollToContact() {
+      const contactSection = document.getElementById('contact');
+      window.scrollTo({
+        top: contactSection.offsetTop - 80,
+        behavior: 'smooth'
+      });
+    }
+
+    // Fix gallery images if they don't load
+    function fixGalleryImages() {
+      const galleryImages = document.querySelectorAll('.gallery-item img');
+      
+      galleryImages.forEach((img, index) => {
+        // Check if image loaded successfully
+        if (img.complete && img.naturalHeight === 0) {
+          // Image failed to load, use placeholder
+          const placeholders = [
+            'https://via.placeholder.com/600x400/1e40af/ffffff?text=Printing+Equipment',
+            'https://via.placeholder.com/600x400/0ea5e9/ffffff?text=Binding+Work',
+            'https://via.placeholder.com/600x400/ef4444/ffffff?text=Our+Xerox+Center'
+          ];
+          img.src = placeholders[index];
+        }
+      });
+    }
+
+    // Animate elements on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+        }
+      });
+    }, observerOptions);
+
+    // Observe elements for animation
+    document.querySelectorAll('.card, .gallery-item, .contact-item, table').forEach(el => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(30px)";
+      el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+      observer.observe(el);
+    });
+
+    // Add click effect to cards
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', function() {
+        this.style.transform = 'translateY(-5px) scale(1.02)';
+        setTimeout(() => {
+          this.style.transform = '';
+        }, 300);
+      });
+    });
+
+    // Open Google Maps location
+    document.querySelector('.map-placeholder').addEventListener('click', function() {
+      window.open('https://maps.google.com?q=Near+Bus+Stand+Ariyalur+Tamil+Nadu', '_blank');
+    });
+
+    // Update footer year
+    document.addEventListener('DOMContentLoaded', function() {
+      const yearSpan = document.querySelector('.current-year');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+      
+      // Check gallery images after page loads
+      setTimeout(fixGalleryImages, 1000);
+    });
+
+    // Add header shadow on scroll
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.style.boxShadow = "0 5px 20px rgba(30, 64, 175, 0.1)";
+      } else {
+        header.style.boxShadow = "0 2px 15px rgba(30, 64, 175, 0.08)";
+      }
+    });
+
+    // Image error handler
+    window.addEventListener('error', function(e) {
+      if (e.target.tagName === 'IMG' && e.target.parentElement.classList.contains('gallery-item')) {
+        const img = e.target;
+        const placeholders = [
+          'https://via.placeholder.com/600x400/1e40af/ffffff?text=Printing+Equipment',
+          'https://via.placeholder.com/600x400/0ea5e9/ffffff?text=Binding+Work',
+          'https://via.placeholder.com/600x400/ef4444/ffffff?text=Our+Xerox+Center'
+        ];
+        
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        for (let i = 0; i < galleryItems.length; i++) {
+          if (galleryItems[i].contains(img)) {
+            img.src = placeholders[i];
+            break;
+          }
+        }
+      }
+    }, true);
+  </script>
+</body>
+</html>
